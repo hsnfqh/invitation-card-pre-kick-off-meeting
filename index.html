@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre Kick-Off Meeting — IPNET 1 Division</title>
+  <meta name="description" content="The Beginning of a New Journey — Undangan Resmi Pre Kick-Off Meeting Divisi IPNET 1, 28 Desember 2026.">
+
+  <!-- Favicon using the IPNET mark -->
+  <link rel="icon" type="image/jpeg" href="assets/logo-ipnet-mark.jpg">
+
+  <!-- Google Fonts: Crisp Editorial Serif + Clean Modern Sans (Highly Legible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+  <!-- Animated Shimmering Gold Sparkles Canvas -->
+  <canvas id="gold-sparkles" class="gold-sparkles-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3D Floating Geometric Backdrop Shapes -->
+  <div class="bg-3d-scene" aria-hidden="true">
+    <span class="shape-3d shape-cube-1"></span>
+    <span class="shape-3d shape-sphere-1"></span>
+    <span class="shape-3d shape-cube-2"></span>
+    <span class="shape-3d shape-ring-1"></span>
+  </div>
+
+  <!-- =========================================================
+       1. OPENING INVITATION (LUXURY VELVET & GOLD 3D ENVELOPE)
+       ========================================================= -->
+  <section id="opening-overlay" class="opening-overlay" aria-label="Pembuka Undangan">
+    <div class="opening-gold-frame" aria-hidden="true"></div>
+
+    <div class="opening-content">
+      <p class="eyebrow-tag">The Beginning of a New Journey</p>
+
+      <!-- Interactive Luxury Envelope -->
+      <div id="envelope-stage" class="envelope-stage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Inner Invitation Card Peeking Out -->
+          <div class="envelope-letter">
+            <div class="letter-inner-border">
+              <img src="assets/logo-ipnet-mark.jpg" alt="Logo IPNET" class="letter-mini-logo">
+              <span class="letter-kicker">YOU ARE INVITED</span>
+              <h1 class="letter-title">Pre Kick-Off Meeting</h1>
+              <p class="letter-division">IPNET 1 DIVISION</p>
+            </div>
+          </div>
+
+          <!-- Envelope Pocket Folds -->
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+
+          <!-- Envelope Top Flap -->
+          <div class="envelope-flap"></div>
+
+          <!-- Burgundy & Gold Wax Seal -->
+          <button type="button" id="wax-seal-btn" class="wax-seal" aria-label="Buka segel lilin undangan IPNET 1">
+            <span class="wax-seal-ring">
+              <img src="assets/logo-ipnet-mark.jpg" alt="" class="wax-seal-logo">
+              <span class="wax-seal-text">IPNET 1</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Envelope Text & CTA -->
+      <div class="opening-caption">
+        <p class="invited-label">YOU ARE INVITED</p>
+        <h2 class="invited-event">Pre Kick-Off Meeting</h2>
+        <p class="invited-division">IPNET 1 DIVISION</p>
+
+        <button type="button" id="open-invitation-btn" class="btn-luxury btn-open">
+          <span>OPEN INVITATION</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLOATING CONTROLS (MUSIC & BACK TO TOP)
+       ========================================================= -->
+  <div class="floating-controls" id="floating-controls">
+    <button type="button" id="music-toggle-btn" class="float-btn" aria-label="Putar atau hentikan musik latar" title="Background Music">
+      <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+        <line x1="3" y1="3" x2="21" y2="21" stroke-linecap="round"/>
+      </svg>
+      <span class="music-status-label">Music Off</span>
+    </button>
+
+    <button type="button" id="back-to-top-btn" class="float-btn back-to-top" aria-label="Kembali ke atas" title="Back to Top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Subtle Top Quick-Nav -->
+  <nav class="quick-nav" id="quick-nav" aria-label="Navigasi Undangan">
+    <a href="#hero" class="quick-nav-brand">
+      <img src="assets/logo-ipnet-mark.jpg" alt="PT IP Network Solusindo" class="nav-logo-mark">
+      <span class="nav-brand-text">PT IP Network Solusindo</span>
+    </a>
+    <div class="quick-nav-links">
+      <a href="#hero">Invitation</a>
+      <a href="#story">Our Story</a>
+      <a href="#memories">Memories</a>
+      <a href="#concept">Concept</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#details">Details</a>
+      <a href="#dresscode">Dress Code</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN INVITATION CONTENT
+       ========================================================= -->
+  <main id="main-invitation" class="main-invitation">
+
+    <!-- 2. HERO / MAIN INVITATION -->
+    <section id="hero" class="section hero-section">
+      <div class="invitation-frame card-3d reveal" data-tilt="true">
+
+        <!-- IPNET Full Brand Crest -->
+        <div class="brand-crest">
+          <img src="assets/logo-ipnet-full.jpg" alt="IP Network Solusindo Logo" class="hero-logo-full">
+        </div>
+
+        <p class="hero-theme">THE BEGINNING OF A NEW JOURNEY</p>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.15"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="hero-intro">
+          Dengan penuh semangat dan kebersamaan, kami mengundang seluruh keluarga besar
+          <strong>Divisi IPNET 1</strong> untuk menghadiri acara:
+        </p>
+
+        <h1 class="hero-title">PRE KICK-OFF MEETING</h1>
+        <p class="hero-subtitle">IPNET 1 DIVISION</p>
+
+        <blockquote class="hero-quote">
+          &ldquo;One Team, One Vision, One Journey.&rdquo;
+        </blockquote>
+
+        <!-- 4 Separate 3D IPNET 1 Employee Characters Wearing Maroon PDH + Exact Company Logo -->
+        <div class="team-illustration-wrap">
+          <div class="team-illustration-card">
+            <div class="team-characters-3d">
+              <div class="char-3d-card card-3d" data-tilt="true">
+                <div class="char-3d-frame" style="--logo-x: 56%; --logo-y: 48.2%;">
+                  <img src="assets/char-1-tech.jpg" alt="Karyawan IPNET 1 Tech and Ops ber-PDH Maroon" class="char-3d-img">
+                  <img src="assets/logo-ipnet-mark.jpg" alt="Logo IPNET" class="pdh-chest-logo">
+                </div>
+                <span class="char-badge">Tech &amp; Ops</span>
+              </div>
+
+              <div class="char-3d-card card-3d" data-tilt="true">
+                <div class="char-3d-frame" style="--logo-x: 55.2%; --logo-y: 46.8%;">
+                  <img src="assets/char-2-strategy.jpg" alt="Karyawan IPNET 1 Strategy ber-PDH Maroon" class="char-3d-img">
+                  <img src="assets/logo-ipnet-mark.jpg" alt="Logo IPNET" class="pdh-chest-logo">
+                </div>
+                <span class="char-badge">Strategy</span>
+              </div>
+
+              <div class="char-3d-card card-3d" data-tilt="true">
+                <div class="char-3d-frame" style="--logo-x: 54.8%; --logo-y: 46.5%;">
+                  <img src="assets/char-3-delivery.jpg" alt="Karyawan IPNET 1 Delivery ber-PDH Maroon" class="char-3d-img">
+                  <img src="assets/logo-ipnet-mark.jpg" alt="Logo IPNET" class="pdh-chest-logo">
+                </div>
+                <span class="char-badge">Delivery</span>
+              </div>
+
+              <div class="char-3d-card card-3d" data-tilt="true">
+                <div class="char-3d-frame" style="--logo-x: 55.5%; --logo-y: 47.2%;">
+                  <img src="assets/char-4-innovation.jpg" alt="Karyawan IPNET 1 Innovation ber-PDH Maroon" class="char-3d-img">
+                  <img src="assets/logo-ipnet-mark.jpg" alt="Logo IPNET" class="pdh-chest-logo">
+                </div>
+                <span class="char-badge">Innovation</span>
+              </div>
+            </div>
+
+            <div class="team-caption-bar">
+              <img src="assets/logo-ipnet-mark.jpg" alt="" class="inline-mark">
+              <span>Keluarga Besar Divisi IPNET 1</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#story" class="scroll-cue" aria-label="Gulir ke bawah">
+          <span>Scroll to Explore</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2B. OUR STORY SECTION -->
+    <section id="story" class="section story-section">
+      <div class="container reveal">
+        <p class="section-kicker">Year in Review &bull; IPNET 1</p>
+        <h2 class="section-title">OUR STORY</h2>
+        <p class="section-subtitle">Kilas balik perjalanan, kerja keras, dan pembelajaran Divisi IPNET 1 sepanjang tahun ini.</p>
+
+        <div class="story-showcase">
+          <div class="story-visual-card card-3d" data-tilt="true">
+            <div class="building-3d-frame">
+              <img src="assets/building-3d.jpg" alt="Ilustrasi 3D Gedung Perkantoran IPNET 1" class="story-scenic-img">
+              <img src="assets/logo-ipnet-full.jpg" alt="Logo IP Network Solusindo" class="building-sign-logo">
+            </div>
+            <div class="story-overlay-badge">
+              <img src="assets/logo-ipnet-mark.jpg" alt="IPNET" class="story-badge-logo">
+              <span>PT IP Network Solusindo</span>
+            </div>
+          </div>
+
+          <div class="story-narrative-card">
+            <div class="story-chapters">
+              <article class="story-chapter">
+                <span class="chapter-tag">Chapter 01</span>
+                <h3>Dedikasi Sepanjang Tahun</h3>
+                <p>Berbagai proyek, tantangan teknis, dan target operasional tahun ini telah kita lalui bersama dengan penuh komitmen dan profesionalisme.</p>
+              </article>
+
+              <article class="story-chapter">
+                <span class="chapter-tag">Chapter 02</span>
+                <h3>Evaluasi &amp; Pembelajaran</h3>
+                <p>Pre Kick-Off Meeting menjadi momen penting untuk meninjau capaian tahun ini, mengevaluasi proses kerja, dan memperkuat praktik terbaik.</p>
+              </article>
+
+              <article class="story-chapter">
+                <span class="chapter-tag">Chapter 03</span>
+                <h3>Melangkah Lebih Solid</h3>
+                <p>Berbekal hasil evaluasi yang matang dan kebersamaan yang erat, kita terus bertumbuh menjadi tim yang semakin tangguh dan selaras.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. MEMORABLE MOMENT (16:9 VIDEO SHOWCASE) -->
+    <section id="memories" class="section memories-section">
+      <div class="container reveal">
+        <p class="section-kicker">Our Memories</p>
+        <h2 class="section-title">MEMORABLE MOMENT</h2>
+        <p class="section-subtitle">Momen syukuran &amp; kebersamaan pemotongan tumpeng keluarga besar Divisi IPNET 1 atas perjalanan tahun ini.</p>
+
+        <div class="memory-card-3d card-3d" data-tilt="true">
+          <div class="memory-video-16x9">
+            <video
+              id="memory-video-bg"
+              class="memory-video-bg"
+              src="assets/memorable-tumpeng.mp4"
+              playsinline
+              muted
+              loop
+              preload="metadata"
+              aria-hidden="true"
+            ></video>
+            <video
+              id="memory-video"
+              class="memory-video"
+              src="assets/memorable-tumpeng.mp4"
+              controls
+              playsinline
+              muted
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-tag">Memorable Moment</span>
+            <p>Rasa syukur, kehangatan, dan semangat kekeluargaan yang menjadi kekuatan utama Divisi IPNET 1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2D. EVENT CONCEPT SECTION -->
+    <section id="concept" class="section concept-section">
+      <div class="container reveal">
+        <p class="section-kicker">Theme &amp; Purpose</p>
+        <h2 class="section-title">EVENT CONCEPT</h2>
+        <p class="section-subtitle">Momen refleksi capaian tahun ini, apresiasi tim, dan penyelarasan langkah bersama Divisi IPNET 1.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card card-3d" data-tilt="true">
+            <div class="concept-icon concept-icon-red" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="3" x2="12" y2="6"/>
+                <line x1="12" y1="18" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3>Year-End Evaluation</h3>
+            <p>Meninjau pencapaian, tantangan, dan pembelajaran penting Divisi IPNET 1 sepanjang tahun ini secara terbuka dan konstruktif.</p>
+          </div>
+
+          <div class="concept-card card-3d" data-tilt="true">
+            <div class="concept-icon concept-icon-green" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Team Appreciation</h3>
+            <p>Mengapresiasi dedikasi seluruh tim sekaligus mempererat kebersamaan dalam suasana akhir tahun yang hangat dan akrab.</p>
+          </div>
+
+          <div class="concept-card card-3d" data-tilt="true">
+            <div class="concept-icon concept-icon-blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/>
+              </svg>
+            </div>
+            <h3>Stronger Alignment</h3>
+            <p>Menyatukan semangat, strategi, dan kekompakan agar seluruh tim IPNET 1 selalu berjalan searah dan semakin solid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COUNTDOWN SECTION -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container reveal">
+        <p class="section-kicker">Counting Down The Days</p>
+        <h2 class="section-title">Save The Date</h2>
+        <p class="section-subtitle">28 December 2026 &bull; 09:00 WIB</p>
+
+        <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+          <div class="countdown-card">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-value" id="cd-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-value" id="cd-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVENT DETAILS SECTION -->
+    <section id="details" class="section details-section">
+      <div class="container reveal">
+        <p class="section-kicker">Where &amp; When</p>
+        <h2 class="section-title">Event Details</h2>
+
+        <div class="details-card card-3d" data-tilt="true">
+          <div class="details-grid">
+            <div class="detail-item">
+              <div class="detail-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Date</span>
+                <strong class="detail-value">28 December 2026</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.5"/>
+                </svg>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Venue</span>
+                <strong class="detail-value">Gedung 3P, Lantai 3</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.2 7.7 16.5l.8-4.9L5 8.2l4.8-.7L12 3z"/>
+                </svg>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Event</span>
+                <strong class="detail-value">Pre Kick-Off Meeting</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Division</span>
+                <strong class="detail-value">IPNET 1</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-map-wrap">
+            <iframe
+              class="details-map-frame"
+              title="Peta Lokasi Gedung 3P, Lantai 3"
+              src="https://maps.google.com/maps?q=Gedung%203P&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="details-actions">
+            <a id="gmaps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span>Open Google Maps</span>
+            </a>
+            <button type="button" id="add-calendar-btn" class="btn-luxury btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Add to Calendar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DRESS CODE SECTION -->
+    <section id="dresscode" class="section dresscode-section">
+      <div class="container reveal">
+        <p class="section-kicker">Attire Guide</p>
+        <h2 class="section-title">THE DRESS CODE</h2>
+        <p class="section-subtitle">&ldquo;Let's celebrate together in style!&rdquo;</p>
+
+        <div class="dresscode-banner">
+          <div class="dresscode-rule-pill">
+            <span class="rule-badge">Bottom</span>
+            <strong>Blue Jeans</strong>
+          </div>
+          <span class="rule-plus">+</span>
+          <div class="dresscode-rule-pill">
+            <span class="rule-badge">Top</span>
+            <strong>Red, Green, or White</strong>
+          </div>
+        </div>
+
+        <p class="dresscode-note">
+          Seluruh karyawan diharapkan mengenakan celana <strong>Blue Jeans</strong> dipadukan dengan atasan berwarna
+          <strong>Merah</strong>, <strong>Hijau</strong>, atau <strong>Putih</strong>.
+        </p>
+
+        <div class="palette-grid">
+          <!-- Option 1: Red Top + Blue Jeans (3D Chibi Couple) -->
+          <div class="palette-card card-3d" data-tilt="true">
+            <div class="swatch-circle swatch-red" aria-hidden="true">
+              <span></span>
+            </div>
+            <h3 class="palette-name">Festive Red</h3>
+            <p class="palette-combo">Red Top &amp; Blue Jeans</p>
+            <img
+              src="assets/dresscode-red.jpg"
+              alt="Pasangan karakter 3D mengenakan atasan Merah dan Blue Jeans"
+              class="dresscode-3d-img"
+            >
+          </div>
+
+          <!-- Option 2: Green Top + Blue Jeans (3D Chibi Couple) -->
+          <div class="palette-card card-3d" data-tilt="true">
+            <div class="swatch-circle swatch-green" aria-hidden="true">
+              <span></span>
+            </div>
+            <h3 class="palette-name">Emerald Green</h3>
+            <p class="palette-combo">Green Top &amp; Blue Jeans</p>
+            <img
+              src="assets/dresscode-green.jpg"
+              alt="Pasangan karakter 3D mengenakan atasan Hijau dan Blue Jeans"
+              class="dresscode-3d-img"
+            >
+          </div>
+
+          <!-- Option 3: White Top + Blue Jeans (3D Chibi Couple) -->
+          <div class="palette-card card-3d" data-tilt="true">
+            <div class="swatch-circle swatch-white" aria-hidden="true">
+              <span></span>
+            </div>
+            <h3 class="palette-name">Ivory White</h3>
+            <p class="palette-combo">White Top &amp; Blue Jeans</p>
+            <img
+              src="assets/dresscode-white.jpg"
+              alt="Pasangan karakter 3D mengenakan atasan Putih dan Blue Jeans"
+              class="dresscode-3d-img"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING SECTION -->
+    <footer id="closing" class="section closing-section">
+      <div class="container reveal">
+        <div class="ornament-divider" aria-hidden="true">
+          <span></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.15"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="closing-quote">
+          &ldquo;Every great journey begins with a single step.&rdquo;
+        </p>
+        <h2 class="closing-cta">
+          See you at Pre Kick-Off Meeting IPNET 1!
+        </h2>
+
+        <p class="closing-signature">
+          With Love, IPNET 1 Division
+        </p>
+
+        <div class="closing-logo-wrap">
+          <img src="assets/logo-ipnet-full.jpg" alt="IP Network Solusindo" class="closing-logo">
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
