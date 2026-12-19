@@ -10,7 +10,7 @@ window.INVITATION_CONFIG = {
   eventTitle: "After Kick-Off Meeting — IPNET 1 Division",
   eventLocation: "Gedung 3P, Lantai 3",
   eventDescription:
-    "The Beginning of a New Journey — After Kick-Off Meeting Divisi IPNET 1, dengan sesi tukar kado. Dress Code: Blue Jeans + Top (Red, Green, or White).",
+    "The Beginning of a New Journey — After Kick-Off Meeting Divisi IPNET 1, dengan sesi tukar snack. Dress Code: Blue Jeans + Top (Red, Green, or White).",
 
   // Tautan Google Maps resmi lokasi acara
   googleMapsUrl: "https://maps.app.goo.gl/7V2kwScBSZWsZGx5A",
