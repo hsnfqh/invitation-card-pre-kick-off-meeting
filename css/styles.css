@@ -1417,6 +1417,21 @@ button {
   font-weight: 700;
 }
 
+.details-gift-note {
+  margin: 1.5rem 0 0;
+  padding: 0.85rem 1.1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: rgba(243, 210, 122, 0.1);
+  border: 1px dashed rgba(243, 210, 122, 0.55);
+  border-radius: var(--radius-md);
+}
+
+.details-gift-note strong {
+  color: var(--gold-foil);
+}
+
 .details-map-wrap {
   margin-top: 1.5rem;
   border-radius: var(--radius-md);

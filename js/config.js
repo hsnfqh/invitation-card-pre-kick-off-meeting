@@ -1,5 +1,5 @@
 /**
- * Konfigurasi Undangan Digital Pre Kick-Off Meeting — Divisi IPNET 1
+ * Konfigurasi Undangan Digital After Kick-Off Meeting — Divisi IPNET 1
  * Ubah nilai di bawah ini sesuai kebutuhan acara Anda.
  */
 window.INVITATION_CONFIG = {
@@ -7,10 +7,10 @@ window.INVITATION_CONFIG = {
   eventDateISO: "2026-12-28T09:00:00+07:00",
 
   // Detail untuk export kalender (.ics)
-  eventTitle: "Pre Kick-Off Meeting — IPNET 1 Division",
+  eventTitle: "After Kick-Off Meeting — IPNET 1 Division",
   eventLocation: "Gedung 3P, Lantai 3",
   eventDescription:
-    "The Beginning of a New Journey — Pre Kick-Off Meeting Divisi IPNET 1. Dress Code: Blue Jeans + Top (Red, Green, or White).",
+    "The Beginning of a New Journey — After Kick-Off Meeting Divisi IPNET 1, dengan sesi tukar kado. Dress Code: Blue Jeans + Top (Red, Green, or White).",
 
   // Tautan Google Maps resmi lokasi acara
   googleMapsUrl: "https://maps.app.goo.gl/7V2kwScBSZWsZGx5A",

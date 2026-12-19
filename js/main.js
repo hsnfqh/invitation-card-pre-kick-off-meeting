@@ -1,5 +1,5 @@
 /**
- * Main Interactive Controller for IPNET 1 Pre Kick-Off Meeting Invitation
+ * Main Interactive Controller for IPNET 1 After Kick-Off Meeting Invitation
  */
 (function () {
   const config = window.INVITATION_CONFIG || {};
@@ -115,11 +115,11 @@
     const icsContent = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//IPNET 1//Pre Kick-Off Meeting//ID",
+      "PRODID:-//IPNET 1//After Kick-Off Meeting//ID",
       "BEGIN:VEVENT",
       `DTSTART:${formatICS(startDate)}`,
       `DTEND:${formatICS(endDate)}`,
-      `SUMMARY:${config.eventTitle || "Pre Kick-Off Meeting — IPNET 1"}`,
+      `SUMMARY:${config.eventTitle || "After Kick-Off Meeting — IPNET 1"}`,
       `LOCATION:${config.eventLocation || "Gedung 3P, Lantai 3"}`,
       `DESCRIPTION:${config.eventDescription || ""}`,
       "END:VEVENT",
@@ -130,7 +130,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "pre-kickoff-ipnet1.ics";
+    link.download = "after-kickoff-ipnet1.ics";
     document.body.appendChild(link);
     link.click();
     link.remove();
