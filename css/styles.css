@@ -852,13 +852,34 @@ button {
 }
 
 .char-pair-frames {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.15rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   width: 100%;
   background: #ffffff;
   border-radius: 10px;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.char-pair-frames .char-3d-frame {
+  flex: 0 0 62%;
+  width: 62%;
+  background: transparent;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.char-pair-frames .char-3d-frame:first-child {
+  margin-right: -12%;
+}
+
+.char-pair-frames .char-3d-frame:last-child {
+  margin-left: -12%;
+}
+
+.char-pair-frames .char-3d-img {
+  mix-blend-mode: multiply;
 }
 
 .char-3d-card {
