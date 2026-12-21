@@ -15,10 +15,10 @@ window.INVITATION_CONFIG = {
   // Tautan Google Maps resmi lokasi acara
   googleMapsUrl: "https://maps.app.goo.gl/7V2kwScBSZWsZGx5A",
 
-  // Musik latar: Coldplay - A Sky Full of Stars (bagian reff, diputar berulang)
-  musicUrl: "assets/bg-music-skyfull.mp4",
+  // Musik latar: Coldplay - Viva la Vida (bagian reff 01:09 - 01:38, diputar berulang dengan fade halus)
+  musicUrl: "assets/bg-music-viva.mp4",
 
-  // Bagian reff yang di-loop (dalam detik). Ubah angka ini jika ingin menggeser potongan reff.
-  musicLoopStart: 57,
-  musicLoopEnd: 87
+  // Bagian reff yang di-loop (dalam detik): "I hear Jerusalem bells a-ringin' ... that was when I ruled the world"
+  musicLoopStart: 69,
+  musicLoopEnd: 98
 };
