@@ -142,7 +142,7 @@
   // =========================================================
   const revealEls = document.querySelectorAll(".reveal");
   const fadeCards = document.querySelectorAll(
-    ".char-3d-card, .story-chapter, .concept-card, .countdown-card, .detail-item, .palette-card, .details-map-wrap"
+    ".char-3d-card, .story-chapter, .memory-photo-card, .concept-card, .countdown-card, .detail-item, .palette-card, .details-map-wrap"
   );
 
   fadeCards.forEach((el, idx) => {

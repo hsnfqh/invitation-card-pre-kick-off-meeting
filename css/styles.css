@@ -1220,6 +1220,27 @@ button {
   max-width: 560px;
 }
 
+.memory-photo-card {
+  margin-top: 1.75rem;
+}
+
+.memory-photo-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 210, 122, 0.35);
+  background: #140206;
+}
+
+.memory-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* ==========================================================================
    2D. EVENT CONCEPT SECTION
    ========================================================================== */
