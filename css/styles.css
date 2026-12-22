@@ -1163,7 +1163,7 @@ button {
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid rgba(243, 210, 122, 0.35);
-  background: #140206;
+  background: radial-gradient(circle at center, rgba(107, 17, 33, 0.72) 0%, #140206 78%);
   display: flex;
   align-items: center;
   justify-content: center;

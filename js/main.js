@@ -315,17 +315,4 @@
 
     animateSparkles();
   }
-  const memoryVideo = document.getElementById("memory-video");
-  const memoryVideoBg = document.getElementById("memory-video-bg");
-
-  if (memoryVideo && memoryVideoBg) {
-    memoryVideo.addEventListener("play", () => {
-      memoryVideoBg.currentTime = memoryVideo.currentTime;
-      memoryVideoBg.play().catch(() => {});
-    });
-    memoryVideo.addEventListener("pause", () => memoryVideoBg.pause());
-    memoryVideo.addEventListener("seeked", () => {
-      memoryVideoBg.currentTime = memoryVideo.currentTime;
-    });
-  }
 })();
