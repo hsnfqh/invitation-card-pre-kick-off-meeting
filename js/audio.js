@@ -11,6 +11,12 @@ class AmbientAudioController {
     this.audioCtx = null;
     this.loopTimer = null;
     this.stepIndex = 0;
+    this.normalVol = 0.65;
+    this.duckedVol = 0.16;
+    this._currentMaxVol = this.normalVol;
+    this.isDucked = false;
+    this._fadeRaf = null;
+    this._userStopped = false;
 
     // Pre-initialize media element so mobile browsers have metadata ready before the first tap
     if (this.musicUrl) {
@@ -77,7 +83,6 @@ class AmbientAudioController {
     const cfg = window.INVITATION_CONFIG || {};
     const loopStart = Number(cfg.musicLoopStart) || 0;
     const loopEnd = Number(cfg.musicLoopEnd) || 0;
-    const maxVol = 0.65;
 
     // Use <video playsinline> hidden or Audio with playsinline so iOS Safari plays MP4 audio tracks reliably
     const el = document.createElement("video");
@@ -88,20 +93,22 @@ class AmbientAudioController {
     el.setAttribute("webkit-playsinline", "");
     el.style.display = "none";
     el.loop = loopEnd <= loopStart;
-    el.volume = maxVol;
+    el.volume = this._currentMaxVol;
     document.body.appendChild(el);
 
     if (loopEnd > loopStart) {
       el.addEventListener("timeupdate", () => {
         const t = el.currentTime;
         const fade = 1.2;
+        const maxVol = this._currentMaxVol;
+        const minVol = Math.min(0.06, maxVol * 0.25);
         if (t >= loopEnd) {
           el.currentTime = loopStart;
-          el.volume = 0.08;
+          el.volume = minVol;
         } else if (t >= loopEnd - fade) {
-          el.volume = Math.max(0.08, maxVol * ((loopEnd - t) / fade));
+          el.volume = Math.max(minVol, maxVol * ((loopEnd - t) / fade));
         } else if (t <= loopStart + fade) {
-          el.volume = Math.min(maxVol, 0.08 + maxVol * ((t - loopStart) / fade));
+          el.volume = Math.min(maxVol, minVol + maxVol * ((t - loopStart) / fade));
         } else {
           el.volume = maxVol;
         }
@@ -111,8 +118,46 @@ class AmbientAudioController {
     this.audioEl = el;
   }
 
+  setDucked(ducked) {
+    this.isDucked = Boolean(ducked);
+    const target = this.isDucked ? this.duckedVol : this.normalVol;
+    const startVol = this._currentMaxVol;
+    const duration = 380;
+    const startTime = performance.now();
+
+    if (this._fadeRaf) {
+      cancelAnimationFrame(this._fadeRaf);
+      this._fadeRaf = null;
+    }
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      this._currentMaxVol = startVol + (target - startVol) * progress;
+      if (this.audioEl) {
+        this.audioEl.volume = Math.max(0, Math.min(1, this._currentMaxVol));
+      }
+      if (progress < 1) {
+        this._fadeRaf = requestAnimationFrame(step);
+      } else {
+        this._fadeRaf = null;
+      }
+    };
+
+    this._fadeRaf = requestAnimationFrame(step);
+
+    // Keep background music alive if the browser paused it when another video started,
+    // and smoothly resume it when the other video is paused or ended.
+    if (this.isPlaying && !this._userStopped && this.audioEl && this.audioEl.paused) {
+      const p = this.audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    }
+  }
+
   start() {
     if (this.isPlaying) return;
+    this._userStopped = false;
 
     if (this.musicUrl) {
       this._initMediaElement();
@@ -170,6 +215,7 @@ class AmbientAudioController {
   }
 
   stop() {
+    this._userStopped = true;
     this.isPlaying = false;
     if (this.audioEl) this.audioEl.pause();
     if (this.loopTimer) {

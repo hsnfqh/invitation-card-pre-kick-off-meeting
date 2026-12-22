@@ -381,19 +381,35 @@
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(() => {});
         }
+        // Kecilkan volume backsound secara halus (tetap menyala, tidak mati)
+        if (typeof audioController.setDucked === "function") {
+          audioController.setDucked(true);
+        }
       });
     }
 
     memoryVideo.addEventListener("loadeddata", drawAmbientFrame);
     memoryVideo.addEventListener("seeked", drawAmbientFrame);
-    memoryVideo.addEventListener("pause", drawAmbientFrame);
+    memoryVideo.addEventListener("pause", () => {
+      drawAmbientFrame();
+      // Kembalikan volume backsound ke normal saat video di-pause
+      if (typeof audioController.setDucked === "function") {
+        audioController.setDucked(false);
+      }
+    });
     memoryVideo.addEventListener("play", () => {
       if (memoryPosterOverlay) {
         memoryPosterOverlay.classList.add("is-hidden");
       }
+      if (typeof audioController.setDucked === "function") {
+        audioController.setDucked(true);
+      }
     });
     memoryVideo.addEventListener("playing", () => {
       drawAmbientFrame();
+      if (typeof audioController.setDucked === "function") {
+        audioController.setDucked(true);
+      }
       if (!ambientRafId) {
         ambientRafId = requestAnimationFrame(ambientLoop);
       }
@@ -401,6 +417,10 @@
     memoryVideo.addEventListener("ended", () => {
       if (memoryPosterOverlay) {
         memoryPosterOverlay.classList.remove("is-hidden");
+      }
+      // Kembalikan volume backsound ke normal saat video selesai
+      if (typeof audioController.setDucked === "function") {
+        audioController.setDucked(false);
       }
     });
   }
