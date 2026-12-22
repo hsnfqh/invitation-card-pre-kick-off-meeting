@@ -315,4 +315,72 @@
 
     animateSparkles();
   }
+
+  // ---------------------------------------------------------
+  // 8. LIGHTWEIGHT AMBIENT BLUR BACKDROP FOR MEMORABLE VIDEO
+  //    Uses a tiny 96x54 canvas mirrored from the single <video>
+  //    so left/right sides show a smooth blurred video backdrop
+  //    with zero double-video decoding lag on mobile.
+  // ---------------------------------------------------------
+  const memoryVideo = document.getElementById("memory-video");
+  const memoryBgCanvas = document.getElementById("memory-video-bg");
+
+  if (memoryVideo && memoryBgCanvas) {
+    const bgCtx = memoryBgCanvas.getContext("2d", { alpha: false });
+    let ambientRafId = null;
+    let lastDrawTime = 0;
+
+    function drawAmbientFrame() {
+      if (!bgCtx || memoryVideo.readyState < 2) return;
+      const vw = memoryVideo.videoWidth;
+      const vh = memoryVideo.videoHeight;
+      if (!vw || !vh) return;
+
+      const cw = memoryBgCanvas.width;
+      const ch = memoryBgCanvas.height;
+      const videoRatio = vw / vh;
+      const canvasRatio = cw / ch;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = vw;
+      let sh = vh;
+
+      if (videoRatio > canvasRatio) {
+        sw = vh * canvasRatio;
+        sx = (vw - sw) / 2;
+      } else {
+        sh = vw / canvasRatio;
+        sy = (vh - sh) / 2;
+      }
+
+      try {
+        bgCtx.drawImage(memoryVideo, sx, sy, sw, sh, 0, 0, cw, ch);
+      } catch (_) {
+        // Ignore if frame is temporarily unavailable
+      }
+    }
+
+    function ambientLoop(timestamp) {
+      if (memoryVideo.paused || memoryVideo.ended) {
+        ambientRafId = null;
+        return;
+      }
+      if (timestamp - lastDrawTime >= 66) {
+        drawAmbientFrame();
+        lastDrawTime = timestamp;
+      }
+      ambientRafId = requestAnimationFrame(ambientLoop);
+    }
+
+    memoryVideo.addEventListener("loadeddata", drawAmbientFrame);
+    memoryVideo.addEventListener("seeked", drawAmbientFrame);
+    memoryVideo.addEventListener("pause", drawAmbientFrame);
+    memoryVideo.addEventListener("playing", () => {
+      drawAmbientFrame();
+      if (!ambientRafId) {
+        ambientRafId = requestAnimationFrame(ambientLoop);
+      }
+    });
+  }
 })();
