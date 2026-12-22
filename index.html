@@ -328,10 +328,27 @@
               controls
               playsinline
               preload="metadata"
+              poster="assets/memorable-poster.jpg"
             >
               <source src="assets/memorable-moment.mov" type="video/mp4">
               <source src="assets/memorable-moment.mov" type="video/quicktime">
             </video>
+            <button
+              type="button"
+              id="memory-poster-overlay"
+              class="memory-poster-overlay"
+              aria-label="Putar video Memorable Moment"
+            >
+              <img
+                src="assets/memorable-poster.jpg"
+                alt="Thumbnail Memorable Moment IPNET 1 Division"
+                class="memory-poster-img"
+              >
+              <span class="memory-play-btn">
+                <span class="memory-play-icon" aria-hidden="true">&#9654;</span>
+                <span>Putar Video</span>
+              </span>
+            </button>
           </div>
           <div class="memory-caption">
             <span class="memory-tag">Memorable Moment</span>

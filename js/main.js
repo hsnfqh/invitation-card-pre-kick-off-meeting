@@ -324,6 +324,7 @@
   // ---------------------------------------------------------
   const memoryVideo = document.getElementById("memory-video");
   const memoryBgCanvas = document.getElementById("memory-video-bg");
+  const memoryPosterOverlay = document.getElementById("memory-poster-overlay");
 
   if (memoryVideo && memoryBgCanvas) {
     const bgCtx = memoryBgCanvas.getContext("2d", { alpha: false });
@@ -373,13 +374,33 @@
       ambientRafId = requestAnimationFrame(ambientLoop);
     }
 
+    if (memoryPosterOverlay) {
+      memoryPosterOverlay.addEventListener("click", () => {
+        memoryPosterOverlay.classList.add("is-hidden");
+        const playPromise = memoryVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      });
+    }
+
     memoryVideo.addEventListener("loadeddata", drawAmbientFrame);
     memoryVideo.addEventListener("seeked", drawAmbientFrame);
     memoryVideo.addEventListener("pause", drawAmbientFrame);
+    memoryVideo.addEventListener("play", () => {
+      if (memoryPosterOverlay) {
+        memoryPosterOverlay.classList.add("is-hidden");
+      }
+    });
     memoryVideo.addEventListener("playing", () => {
       drawAmbientFrame();
       if (!ambientRafId) {
         ambientRafId = requestAnimationFrame(ambientLoop);
+      }
+    });
+    memoryVideo.addEventListener("ended", () => {
+      if (memoryPosterOverlay) {
+        memoryPosterOverlay.classList.remove("is-hidden");
       }
     });
   }
