@@ -145,9 +145,10 @@ class AmbientAudioController {
 
     this._fadeRaf = requestAnimationFrame(step);
 
-    // Keep background music alive if the browser paused it when another video started,
-    // and smoothly resume it when the other video is paused or ended.
-    if (this.isPlaying && !this._userStopped && this.audioEl && this.audioEl.paused) {
+    // Only resume background music when unducking (video paused/ended).
+    // Never call audioEl.play() while ducked=true, because on mobile OS
+    // doing so steals audio focus back and immediately pauses the user's video!
+    if (!this.isDucked && this.isPlaying && !this._userStopped && this.audioEl && this.audioEl.paused) {
       const p = this.audioEl.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => {});

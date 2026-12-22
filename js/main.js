@@ -381,10 +381,6 @@
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(() => {});
         }
-        // Kecilkan volume backsound secara halus (tetap menyala, tidak mati)
-        if (typeof audioController.setDucked === "function") {
-          audioController.setDucked(true);
-        }
       });
     }
 
