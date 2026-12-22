@@ -3,13 +3,19 @@
  * Driving rhythmic string ostinato + warm stadium pulse + soaring uplifting melody.
  */
 class AmbientAudioController {
-  constructor(musicUrl) {
+  constructor(musicUrl, onStateChange) {
     this.musicUrl = musicUrl;
+    this.onStateChange = typeof onStateChange === "function" ? onStateChange : () => {};
     this.isPlaying = false;
     this.audioEl = null;
     this.audioCtx = null;
     this.loopTimer = null;
     this.stepIndex = 0;
+
+    // Pre-initialize media element so mobile browsers have metadata ready before the first tap
+    if (this.musicUrl) {
+      this._initMediaElement();
+    }
 
     // 32-step driving orchestral-pop chord & melody progression (Db/C# - Eb - Ab - Fm feel -> transposed to C/F/G for bright warmth: F - G - C - Am)
     this.ostinatoChords = [
@@ -66,53 +72,86 @@ class AmbientAudioController {
     });
   }
 
+  _initMediaElement() {
+    if (this.audioEl || !this.musicUrl) return;
+    const cfg = window.INVITATION_CONFIG || {};
+    const loopStart = Number(cfg.musicLoopStart) || 0;
+    const loopEnd = Number(cfg.musicLoopEnd) || 0;
+    const maxVol = 0.65;
+
+    // Use <video playsinline> hidden or Audio with playsinline so iOS Safari plays MP4 audio tracks reliably
+    const el = document.createElement("video");
+    el.src = this.musicUrl;
+    el.preload = "auto";
+    el.playsInline = true;
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
+    el.style.display = "none";
+    el.loop = loopEnd <= loopStart;
+    el.volume = maxVol;
+    document.body.appendChild(el);
+
+    if (loopEnd > loopStart) {
+      el.addEventListener("timeupdate", () => {
+        const t = el.currentTime;
+        const fade = 1.2;
+        if (t >= loopEnd) {
+          el.currentTime = loopStart;
+          el.volume = 0.08;
+        } else if (t >= loopEnd - fade) {
+          el.volume = Math.max(0.08, maxVol * ((loopEnd - t) / fade));
+        } else if (t <= loopStart + fade) {
+          el.volume = Math.min(maxVol, 0.08 + maxVol * ((t - loopStart) / fade));
+        } else {
+          el.volume = maxVol;
+        }
+      });
+    }
+
+    this.audioEl = el;
+  }
+
   start() {
     if (this.isPlaying) return;
 
     if (this.musicUrl) {
+      this._initMediaElement();
       const cfg = window.INVITATION_CONFIG || {};
       const loopStart = Number(cfg.musicLoopStart) || 0;
       const loopEnd = Number(cfg.musicLoopEnd) || 0;
-      const maxVol = 0.55;
+      const el = this.audioEl;
 
-      if (!this.audioEl) {
-        this.audioEl = new Audio(this.musicUrl);
-        this.audioEl.loop = loopEnd <= loopStart;
-        this.audioEl.volume = maxVol;
-        this.audioEl.preload = "auto";
-
-        if (loopEnd > loopStart) {
-          // Loop hanya di bagian reff, dengan fade halus di ujung agar tidak terasa terpotong
-          this.audioEl.addEventListener("timeupdate", () => {
-            const el = this.audioEl;
-            if (!el) return;
-            const t = el.currentTime;
-            const fade = 1.2;
-            if (t >= loopEnd) {
-              el.currentTime = loopStart;
-              el.volume = 0.05;
-            } else if (t >= loopEnd - fade) {
-              el.volume = Math.max(0.05, maxVol * ((loopEnd - t) / fade));
-            } else if (t <= loopStart + fade) {
-              el.volume = Math.min(maxVol, 0.05 + maxVol * ((t - loopStart) / fade));
-            } else {
-              el.volume = maxVol;
-            }
-          });
+      const seekToStart = () => {
+        if (loopEnd > loopStart && el.currentTime < loopStart) {
+          try {
+            el.currentTime = loopStart;
+          } catch {
+            // Ignore seek error if media is not yet seekable
+          }
         }
+      };
+
+      if (el.readyState >= 1) {
+        seekToStart();
+      } else {
+        el.addEventListener("loadedmetadata", seekToStart, { once: true });
       }
 
-      if (loopEnd > loopStart && this.audioEl.currentTime < loopStart) {
-        const seekToStart = () => { this.audioEl.currentTime = loopStart; };
-        if (this.audioEl.readyState >= 1) {
-          seekToStart();
-        } else {
-          this.audioEl.addEventListener("loadedmetadata", seekToStart, { once: true });
-        }
-      }
-
-      this.audioEl.play().catch(() => {});
+      // Call play() synchronously inside the user tap/click handler (required by iOS/Android)
+      const playPromise = el.play();
       this.isPlaying = true;
+      this.onStateChange(true);
+
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            seekToStart();
+          })
+          .catch(() => {
+            this.isPlaying = false;
+            this.onStateChange(false);
+          });
+      }
       return;
     }
 

@@ -3,21 +3,10 @@
  */
 (function () {
   const config = window.INVITATION_CONFIG || {};
-  const audioController = new window.AmbientAudioController(config.musicUrl);
-
-  const openingOverlay = document.getElementById("opening-overlay");
-  const envelope = document.getElementById("envelope");
-  const openBtn = document.getElementById("open-invitation-btn");
-  const waxSealBtn = document.getElementById("wax-seal-btn");
   const musicToggleBtn = document.getElementById("music-toggle-btn");
   const musicLabel = musicToggleBtn?.querySelector(".music-status-label");
   const backToTopBtn = document.getElementById("back-to-top-btn");
 
-  let isOpened = false;
-
-  // =========================================================
-  // 1. ENVELOPE OPENING SEQUENCE
-  // =========================================================
   function updateMusicUI(playing) {
     if (!musicToggleBtn) return;
     musicToggleBtn.classList.toggle("is-playing", playing);
@@ -26,6 +15,17 @@
     }
   }
 
+  const audioController = new window.AmbientAudioController(config.musicUrl, updateMusicUI);
+
+  const openingOverlay = document.getElementById("opening-overlay");
+  const envelope = document.getElementById("envelope");
+  const openBtn = document.getElementById("open-invitation-btn");
+  const waxSealBtn = document.getElementById("wax-seal-btn");
+  let isOpened = false;
+
+  // =========================================================
+  // 1. ENVELOPE OPENING SEQUENCE
+  // =========================================================
   function openInvitation() {
     if (isOpened) return;
     isOpened = true;
@@ -38,11 +38,9 @@
     }
     triggerCelebrationBurst();
 
-    // Mulai musik latar setelah efek pembuka
-    setTimeout(() => {
-      audioController.start();
-      updateMusicUI(audioController.isPlaying);
-    }, 350);
+    // WAJIB dipanggil langsung (sinkron) di dalam event klik agar tidak diblokir autoplay di HP (iOS/Android)
+    audioController.start();
+    updateMusicUI(audioController.isPlaying);
 
     setTimeout(() => {
       openingOverlay?.classList.add("is-hidden");
